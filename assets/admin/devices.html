@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>📱 Thiết bị & OLM — GOD MODE Admin</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0d1117;font-family:'Segoe UI',system-ui,sans-serif;color:#c9d1d9;padding:20px}
+.wrap{max-width:1200px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+h1{font-size:18px;margin:0;background:linear-gradient(90deg,#00f2fe,#4facfe);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+a.back{color:#4facfe;text-decoration:none;font-size:12px;border:1px solid rgba(79,172,254,.4);padding:6px 12px;border-radius:6px}
+a.logout{color:#ef233c;text-decoration:none;font-size:12px;border:1px solid rgba(239,35,60,.4);padding:6px 12px;border-radius:6px}
+.panel{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;margin-bottom:16px}
+.panel h2{font-size:13px;margin:0 0 12px;color:#00f2fe;text-transform:uppercase;letter-spacing:1px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.stat{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:10px 16px;font-size:12px}
+.stat .n{font-size:20px;font-weight:900;font-family:monospace}
+.stat.info .n{color:#4facfe}.stat.ok .n{color:#00e676}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid #21262d;vertical-align:top}
+th{color:#8b949e;font-size:10px;text-transform:uppercase;letter-spacing:.5px;position:sticky;top:0;background:#161b22}
+.mono{font-family:monospace;font-size:10px;word-break:break-all}
+.empty{text-align:center;color:#8b949e;padding:24px;font-size:12px}
+.hint{font-size:10px;color:#8b949e;margin-top:8px;line-height:1.6}
+#refresh-ind{font-size:10px;color:#00e676;font-family:monospace}
+.badge{padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;font-family:monospace;background:rgba(79,172,254,.15);color:#4facfe;border:1px solid rgba(79,172,254,.4)}
+</style></head><body><div class="wrap">
+<div class="top">
+<h1>📱 THIẾT BỊ & TÀI KHOẢN OLM & MÔN ĐANG LÀM</h1>
+<div style="display:flex;gap:8px;align-items:center">
+<span id="refresh-ind">● tự động refresh mỗi 5s</span>
+<a href="${ADMIN_PATH}/answers" style="color:#00e676;text-decoration:none;font-size:12px;border:1px solid rgba(0,230,118,.4);padding:6px 12px;border-radius:6px">📚 Kho đáp án</a>
+<a class="back" href="${ADMIN_PATH}/dashboard">⬅ VỀ DASHBOARD</a>
+<a class="logout" href="${ADMIN_PATH}/logout">🚪 Đăng xuất</a>
+</div>
+</div>
+<div class="stats">
+<div class="stat info"><div class="n" id="st-dev">—</div><div>Thiết bị hoạt động</div></div>
+<div class="stat ok"><div class="n" id="st-olm">—</div><div>Có tài khoản OLM</div></div>
+</div>
+<div class="panel">
+<h2>📋 DANH SÁCH (tự động cập nhật)</h2>
+<table><thead><tr>
+<th>Tên máy</th><th>HWID</th><th>IP</th><th>Tài khoản OLM</th><th>Môn (id_cate)</th><th>Chế độ làm bài</th><th>Lần hoạt động cuối</th>
+</tr></thead><tbody id="tbody"><tr><td colspan="7" class="empty">Đang tải...</td></tr></tbody></table>
+<div class="hint">💡 Cột <b>Tài khoản OLM</b> được ghi nhận khi user đăng nhập key (gửi kèm olm_user). Cột <b>Môn (id_cate)</b> + <b>Chế độ</b> được ghi nhận khi user nộp bài (/fire) — id_cate là mã môn của OLM. Thiết bị không hoạt động quá 24h tự biến mất.</div>
+</div>
+</div>
+<script>
+function fmt(t){try{return new Date(t).toLocaleString('vi-VN');}catch(e){return '';}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function modeLabel(m){ if(!m) return '—'; if(m==='exam') return '📝 Kiểm tra (exam)'; if(m==='video') return '🎬 Video'; return '✏️ Luyện tập (practice)'; }
+function render(d){
+  document.getElementById('st-dev').textContent = d.count||0;
+  document.getElementById('st-olm').textContent = d.withOlm||0;
+  var tb = document.getElementById('tbody');
+  var list = d.list||[];
+  if(!list.length){ tb.innerHTML = '<tr><td colspan="7" class="empty">✅ Chưa có thiết bị nào hoạt động. Khi user đăng nhập key & nộp bài sẽ hiện ở đây.</td></tr>'; return; }
+  var html = '';
+  list.forEach(function(r){
+    html += '<tr>';
+    html += '<td style="color:#00f2fe">'+esc(r.device||'')+'</td>';
+    html += '<td class="mono">'+esc(r.hwid||'')+'</td>';
+    html += '<td class="mono" style="color:#ffc107">'+esc(r.ip||'')+'</td>';
+    html += '<td class="mono" style="color:#fca5a5;font-weight:700">'+(r.olm_user?esc(r.olm_user):'<span style="color:#8b949e">— chưa gửi</span>')+'</td>';
+    html += '<td class="mono">'+(r.id_cate?('<span class="badge">'+esc(r.id_cate)+'</span>'):'<span style="color:#8b949e">—</span>')+'</td>';
+    html += '<td style="font-size:10px">'+modeLabel(r.mode)+'</td>';
+    html += '<td class="mono">'+fmt(r.lastSeen)+'</td>';
+    html += '</tr>';
+  });
+  tb.innerHTML = html;
+}
+function refresh(){
+  fetch('${ADMIN_PATH}/api/devices')
+    .then(function(r){return r.json();})
+    .then(function(d){ render(d); setTimeout(refresh, 5000); })
+    .catch(function(){ setTimeout(refresh, 5000); });
+}
+refresh();
+</script>
+</body></html>
