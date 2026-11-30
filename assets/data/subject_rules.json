@@ -1,0 +1,168 @@
+[
+ {
+  "key": "dia-ly",
+  "label": "Địa lý",
+  "words": [
+   "dia ly",
+   "dia li",
+   "địa lý",
+   "địa lí",
+   "vi tri dia ly",
+   "khu vuc dong nam a"
+  ]
+ },
+ {
+  "key": "ngu-van",
+  "label": "Ngữ văn",
+  "words": [
+   "ngu van",
+   "ngữ văn",
+   "loi tien dan",
+   "tien dan"
+  ]
+ },
+ {
+  "key": "toan",
+  "label": "Toán",
+  "words": [
+   "toan hoc",
+   "toan",
+   "dai so",
+   "hinh hoc"
+  ]
+ },
+ {
+  "key": "tieng-anh",
+  "label": "Tiếng Anh",
+  "words": [
+   "tieng anh",
+   "tiếng anh",
+   "english",
+   "pronunciation",
+   "practice pronunciation"
+  ]
+ },
+ {
+  "key": "gd-kpl",
+  "label": "Kinh tế Pháp luật (Giáo dục kinh tế và pháp luật)",
+  "words": [
+   "kinh doanh",
+   "phap luat",
+   "pháp luật",
+   "kinh te",
+   "giao duc kinh te",
+   "co hoi kinh doanh",
+   "y tuong kinh doanh",
+   "nang luc can thiet cua nguoi kinh doanh",
+   "nang luc nguoi kinh doanh",
+   "khoi nghiep"
+  ]
+ },
+ {
+  "key": "lich-su",
+  "label": "Lịch sử",
+  "words": [
+   "lich su",
+   "lịch sử",
+   "su thoi dai"
+  ]
+ },
+ {
+  "key": "sinh-hoc",
+  "label": "Sinh học",
+  "words": [
+   "sinh hoc",
+   "sinh học",
+   "sinh vat",
+   "di truyen"
+  ]
+ },
+ {
+  "key": "vat-ly",
+  "label": "Vật lý",
+  "words": [
+   "vat ly",
+   "vat li",
+   "vật lý",
+   "vật lí",
+   "dòng điện",
+   "nhiet hoc"
+  ]
+ },
+ {
+  "key": "hoa-hoc",
+  "label": "Hóa học",
+  "words": [
+   "hoa hoc",
+   "hóa học",
+   "phan ung hoa hoc"
+  ]
+ },
+ {
+  "key": "cong-nghe",
+  "label": "Công nghệ",
+  "words": [
+   "cong nghe",
+   "công nghệ",
+   "ky thuat",
+   "kỹ thuật",
+   "cong nghiep",
+   "công nghiệp",
+   "che tao",
+   "chế tạo",
+   "may moc",
+   "máy móc",
+   "dien tu",
+   "điện tử",
+   "nong nghiep",
+   "nông nghiệp"
+  ]
+ },
+ {
+  "key": "the-duc",
+  "label": "Thể dục",
+  "words": [
+   "the duc",
+   "thể dục",
+   "the chat"
+  ]
+ },
+ {
+  "key": "my-thuat",
+  "label": "Mỹ thuật",
+  "words": [
+   "my thuat",
+   "mỹ thuật",
+   "my hoa"
+  ]
+ },
+ {
+  "key": "ngoai-ngu",
+  "label": "Ngoại ngữ",
+  "words": [
+   "ngoai ngu",
+   "ngoại ngữ",
+   "tieng nhat",
+   "tieng han",
+   "tieng phap",
+   "tieng trung"
+  ]
+ },
+ {
+  "key": "tin-hoc",
+  "label": "Tin học",
+  "words": [
+   "tin hoc",
+   "tin học",
+   "lap trinh"
+  ]
+ },
+ {
+  "key": "dia-phuong",
+  "label": "Địa phương",
+  "words": [
+   "dia phuong",
+   "địa phương"
+  ]
+ }
+]

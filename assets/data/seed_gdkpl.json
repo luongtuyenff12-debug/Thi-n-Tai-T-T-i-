@@ -1,0 +1,55 @@
+{
+ "exercise": {
+  "key": "gd-kpl::y-tuong-co-hoi-kinh-doanh-va-nang-luc-can-thiet-cua-nguoi-kinh-doanh",
+  "title": "Bài 6: Ý tưởng, cơ hội kinh doanh và các năng lực cần thiết của người kinh doanh",
+  "cate": "3846568215",
+  "courseware": "119409073446"
+ },
+ "items": [
+  {
+   "index": 1,
+   "qid": "seed-gdkpl-1",
+   "title": "Khái niệm ý tưởng kinh doanh",
+   "stem": "Khái niệm trong lĩnh vực kinh doanh chỉ loại ý tưởng có tính sáng tạo, khả thi mang đến lợi nhuận trong hoạt động kinh doanh là ý tưởng kinh doanh, cơ hội kinh doanh, lợi nhuận kinh doanh, cổ tức kinh doanh.",
+   "answers": [
+    "ý tưởng kinh doanh"
+   ]
+  },
+  {
+   "index": 2,
+   "qid": "seed-gdkpl-2",
+   "title": "Yếu tố lợi thế nội tại",
+   "stem": "Ý tưởng kinh doanh xuất phát từ đam mê, hiểu biết, khả năng huy động các nguồn lực sẵn có (thời gian, tiền bạc, kinh nghiệm, mối quan hệ) của chủ thể kinh doanh được gọi là lợi thế nội tại.",
+   "answers": [
+    "lợi thế nội tại"
+   ]
+  },
+  {
+   "index": 3,
+   "qid": "seed-gdkpl-3",
+   "title": "Cơ hội bên ngoài",
+   "stem": "Ý tưởng kinh doanh bắt nguồn từ một nhu cầu mới chưa được đáp ứng hoặc lợi thế cạnh tranh, thuận lợi về vị trí triển khai hay thuận lợi từ một chính sách vĩ mô được gọi là cơ hội bên ngoài.",
+   "answers": [
+    "cơ hội bên ngoài"
+   ]
+  },
+  {
+   "index": 4,
+   "qid": "seed-gdkpl-4",
+   "title": "Anh A đam mê giày da",
+   "stem": "Anh A đam mê giày da, hiểu biết các hãng giày lớn, quyết định mở cửa hàng giày da ở quê hương. Ý tưởng kinh doanh của anh A xuất phát từ lợi thế nội tại.",
+   "answers": [
+    "lợi thế nội tại"
+   ]
+  },
+  {
+   "index": 5,
+   "qid": "seed-gdkpl-5",
+   "title": "Chị D mở cửa hàng rau sạch",
+   "stem": "Chị D nhận thấy nhiều khách hàng có nhu cầu mua đồ ăn sạch, rau an toàn, chị quyết định mở cửa hàng rau sạch, thực phẩm sạch. Ý tưởng kinh doanh của chị D xuất phát từ cơ hội bên ngoài.",
+   "answers": [
+    "cơ hội bên ngoài"
+   ]
+  }
+ ]
+}
