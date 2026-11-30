@@ -4,7 +4,7 @@ use godmode::routes::dispatch;
 use vercel_runtime::{run, service_fn, ResponseBody, Error, Request, Response};
 
 async fn handler(req: Request) -> Result<Response<ResponseBody>, Error> {
-    Ok(dispatch(req).await)
+    dispatch(req).await
 }
 
 #[tokio::main]
