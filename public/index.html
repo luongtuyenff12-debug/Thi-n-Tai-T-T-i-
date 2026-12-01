@@ -1,1 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OLM Web — Đề &amp; Đáp án</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230b63ce' d='M12 3 1 8l11 5 9-4.09V17h2V8L12 3zm-7 9.25V17c0 1.66 3.13 3 7 3s7-1.34 7-3v-4.75l-7 3.18-7-3.18z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div id="app">
 
+  <!-- ================= View: Đăng nhập ================= -->
+  <section id="view-login" class="login-view">
+    <div class="login-card">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path fill="#0b63ce" d="M12 3 1 8l11 5 9-4.09V17h2V8L12 3zm-7 9.25V17c0 1.66 3.13 3 7 3s7-1.34 7-3v-4.75l-7 3.18-7-3.18z"/></svg>
+        <div>
+          <h1>OLM Web</h1>
+          <p>Đề bài &amp; đáp án tài khoản của bạn</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="password" role="tab">Tài khoản / Mật khẩu</button>
+        <button type="button" class="tab" data-tab="cookie" role="tab">Cookie trình duyệt</button>
+      </div>
+
+      <form id="form-password" class="tab-panel active" novalidate>
+        <label class="field">
+          <span>Tên đăng nhập / email</span>
+          <input id="in-username" type="text" autocomplete="username" placeholder="vd: hsc2ql_nguyenvana">
+        </label>
+        <label class="field">
+          <span>Mật khẩu</span>
+          <input id="in-password" type="password" autocomplete="current-password" placeholder="Mật khẩu OLM">
+        </label>
+        <button type="submit" class="btn primary block">Đăng nhập</button>
+      </form>
+
+      <form id="form-cookie" class="tab-panel" novalidate>
+        <label class="field">
+          <span>Chuỗi Cookie của phiên đã đăng nhập</span>
+          <textarea id="in-cookie" rows="5" placeholder="name1=value1; name2=value2; ..."></textarea>
+        </label>
+        <button type="submit" class="btn primary block">Nạp cookie &amp; vào học</button>
+        <p class="hint">Lấy cookie: trình duyệt đã đăng nhập olm.vn → F12 → <b>Network</b> → chọn request bất kỳ tới <b>olm.vn</b> → copy giá trị header <b>Cookie</b>.</p>
+      </form>
+
+      <div id="login-status" class="status-box hidden"></div>
+
+      <details class="why-cookie">
+        <summary>Vì sao nên dùng cookie?</summary>
+        <p>OLM đặt Cloudflare; máy chủ (Vercel) có thể bị chặn khi đăng nhập bằng mật khẩu. Cookie lấy từ chính trình duyệt đã vào được OLM sẽ ổn định hơn. Cookie chỉ được lưu trên trình duyệt của bạn (localStorage), không gửi đi đâu khác ngoài việc gọi olm.vn.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= View: Ứng dụng ================= -->
+  <section id="view-app" class="app-view hidden">
+    <header class="topbar">
+      <div class="brand-mini">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#0b63ce" d="M12 3 1 8l11 5 9-4.09V17h2V8L12 3zm-7 9.25V17c0 1.66 3.13 3 7 3s7-1.34 7-3v-4.75l-7 3.18-7-3.18z"/></svg>
+        <span>OLM Web</span>
+      </div>
+      <div class="topbar-right">
+        <span id="user-chip" class="user-chip"></span>
+        <button id="btn-logout" class="btn ghost small">Đăng xuất</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="side">
+        <div class="panel">
+          <h2>Bài tập của tôi</h2>
+          <button id="btn-fetch-list" class="btn primary small block">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 16l-6-6h12z"/></svg>
+            Tải danh sách từ trang lớp học
+          </button>
+          <form id="form-add-link" class="add-link" novalidate>
+            <input id="in-exercise-url" type="url" placeholder="Dán link bài tập OLM…" inputmode="url">
+            <button type="submit" class="btn small">Thêm</button>
+          </form>
+          <div id="exercise-list" class="exercise-list"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Công cụ lấy đề (khi bị Cloudflare chặn)</h2>
+          <div class="tool-grid">
+            <button id="btn-har" class="tool-btn">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-9.5V9h5.5L13 4.5z"/></svg>
+              Nạp file HAR
+            </button>
+            <button id="btn-paste" class="tool-btn">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              Dán JSON response
+            </button>
+            <button id="btn-decode" class="tool-btn">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15.73 3H8.27L3 8.27v7.46L8.27 21h7.46L21 15.73V8.27L15.73 3zM12 17.3c-.72 0-1.3-.58-1.3-1.3s.58-1.3 1.3-1.3 1.3.58 1.3 1.3-.58 1.3-1.3 1.3zm1-4.3h-2V7h2v6z"/></svg>
+              Giải mã chuỗi
+            </button>
+          </div>
+          <input type="file" id="file-har" accept=".har,application/json" class="hidden">
+        </div>
+      </aside>
+
+      <section class="content">
+        <div id="notice" class="notice hidden"></div>
+
+        <div id="question-toolbar" class="q-toolbar hidden">
+          <span id="q-count" class="q-count"></span>
+          <div class="row">
+            <button class="btn small" data-export="txt">TXT</button>
+            <button class="btn small" data-export="json">JSON</button>
+            <button class="btn small" data-export="html">HTML</button>
+          </div>
+        </div>
+
+        <div id="question-list" class="question-list"></div>
+
+        <div id="empty-state" class="empty-state">
+          <h2>Chưa có câu hỏi nào</h2>
+          <ol>
+            <li>Đăng nhập tài khoản OLM (mật khẩu hoặc cookie trình duyệt).</li>
+            <li>Nhấn <b>Tải danh sách từ trang lớp học</b>, hoặc dán link bài tập rồi bấm <b>Thêm</b>.</li>
+            <li>Bấm <b>Xem đề &amp; đáp án</b> trên thẻ bài tập. Hệ thống tự giải mã câu hỏi và trích đáp án.</li>
+            <li>Nếu máy chủ bị Cloudflare chặn (báo 403), dùng <b>Nạp file HAR</b> hoặc <b>Dán JSON response</b> ở panel bên trái — cách này không cần gọi mạng.</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- ================= Modal công cụ ================= -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <header class="modal-head">
+        <h3 id="modal-title"></h3>
+        <button id="modal-close" class="icon-btn" aria-label="Đóng">×</button>
+      </header>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
