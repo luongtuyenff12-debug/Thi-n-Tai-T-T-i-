@@ -1,0 +1,15 @@
+{
+  "name": "olm-web-single",
+  "version": "2.0.0",
+  "private": true,
+  "description": "OLM Web gom 1 file server.js: dang nhap tai khoan/mat khau + cookie trinh duyet, danh sach bai tap, giai ma de & dap an. Chay local: node server.js; deploy Vercel theo vercel.json.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
