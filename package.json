@@ -1,0 +1,14 @@
+{
+  "name": "olm-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OLM Web: dang nhap tai khoan, danh sach bai tap, giai ma cau hoi + dap an. Chay tren Vercel (serverless functions + static frontend).",
+  "type": "module",
+  "scripts": {
+    "test": "node test/self-test.mjs && node test/smoke-functions.mjs",
+    "dev": "vercel dev"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
